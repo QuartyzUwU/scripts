@@ -67,4 +67,4 @@ getgenv().QuartyzScript = {
     },
 }
 
-loadstring(game:HttpGet("https://raw.githubusercontent.com/QuartyzUwU/scripts/main/loader.luau"))()
+-- paste script loader below this line
