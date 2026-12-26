@@ -30,7 +30,7 @@ getgenv().QuartyzScript = {
         MaxLevelFarm = true,
         FightingStyles = true,    -- Auto progression from V1 styles -> Superhuman -> Godhuman
         CollectFruit = true,      -- Collects spawned fruits (waits 15s for player-dropped tools)
-        GiftBoxFarm = true,       -- Breaks nearby gift boxes between quests / respawn waits
+        GiftBoxFarm = false,       -- Breaks nearby gift boxes between quests / respawn waits
 
         -- Sea 1
         ElectroQuest = true,
