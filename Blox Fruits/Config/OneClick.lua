@@ -1,70 +1,81 @@
 getgenv().Mode = "OneClick"
 getgenv().QuartyzScript = {
-    Team = "Pirates", -- "Pirates" | "Marines"
-    HideLogo = false,
+    -- General
+    Team = "Pirates",      -- "Pirates" | "Marines"
+    FragmentsLock = 50000, -- Target Fragments to farm via Raids after reaching Max Level (0 to disable)
 
+    -- Dashboard UI
     UI = {
         Enabled = true,
         ToggleKey = Enum.KeyCode.RightControl,
     },
 
-    -- Auto-eat / auto-buy fruit priority lists (empty = disabled)
+    -- Devil Fruit Auto-Eat Priority (leave empty {} to disable auto-eating)
+    -- Example: Primary = { "Buddha-Buddha" }, Normal = { "Light-Light", "Ice-Ice", "Magma-Magma" }
     Fruits = {
-        Primary = {
-            -- "Buddha-Buddha", "Light-Light", "Ice-Ice", "Magma-Magma"
-        },
-        Normal = {
-            -- "Flame-Flame", "Dark-Dark", "Sand-Sand", "Smoke-Smoke"
-        },
+        Primary = {},
+        Normal = {},
     },
 
-    -- Fruits protected from auto-eat
+    -- Fruits never used as raid chips or overwritten by Normal auto-eat
     LockFruits = {
-        "Kitsune-Kitsune", "Dragon-Dragon", "Leopard-Leopard", "Dough-Dough",
-        "T-Rex-T-Rex", "Spirit-Spirit", "Venom-Venom", "Control-Control",
+        "Kitsune-Kitsune",
+        "Dragon-Dragon",
+        "Leopard-Leopard",
+        "Dough-Dough",
+        "T-Rex-T-Rex",
+        "Spirit-Spirit",
+        "Venom-Venom",
+        "Control-Control",
     },
 
+    -- Feature Toggles
     Tasks = {
-        -- Core Farming
-        AutoLevel = true,
-        MaxLevelFarm = true,
-        FightingStyles = true,    -- Auto progression from V1 styles -> Superhuman -> Godhuman
-        CollectFruit = true,      -- Collects spawned fruits (waits 15s for player-dropped tools)
-        GiftBoxFarm = false,       -- Breaks nearby gift boxes between quests / respawn waits
+        -- Progression & Leveling
+        AutoLevel = true,             -- Auto quest & level farming (Sea 1-3)
+        MaxLevelFarm = true,          -- Anti-contested island rotation at Max Level
+        FightingStyles = true,        -- Auto unlock & grind Fighting Styles (V1 -> V2 -> Godhuman)
+        AutoMasteryFruit = true,      -- Auto farm Blox Fruit mastery
+        AutoMasterySword = true,      -- Auto farm Sword mastery (Tushita -> Yama -> Rarity >= 3)
 
-        -- Sea 1
-        ElectroQuest = true,
-        SaberQuest = true,
-        PoleQuest = true,
-        Sea1SecretBosses = true,
-        Sea2Quest = true,         -- Second Sea unlock (Lv 700)
-        IslandSecrets = false,
-        AwakenedBossSniper = false,
-        AutoBoss = false,
+        -- Sea Transitions
+        Sea2Quest = true,             -- Unlock Second Sea at Lv 700
+        Sea3Quest = true,             -- Unlock Third Sea at Lv 1500
 
-        -- Sea 2
-        BartiloQuest = true,
-        RaceV2 = true,
-        RaceV3 = true,
-        Sea2Bosses = true,
-        Factory = true,
-        CursedCaptain = false,
-        Sea3Quest = true,         -- Third Sea unlock (Lv 1500)
+        -- Sea 1 Quests & Bosses
+        SaberQuest = true,            -- Saber Expert puzzle & boss
+        PoleQuest = true,             -- Thunder God (Pole 1st Form)
+        Sea1SecretBosses = false,      -- Greybeard / Saw / etc.
+        AutoBoss = false,             -- Generic boss farming (off by default for low-level accounts)
 
-        -- Raids
-        AutoRaid = true,          -- Clears active Island Raids
-        ForceRaid = true,         -- Auto-buys microchip & starts Raid when Fragments are needed
+        -- Sea 2 Quests & Bosses
+        BartiloQuest = true,          -- Colosseum / Swan Pirate quest
+        RaceV2 = true,                -- Alchemist flower quest (Race V2)
+        RaceV3 = true,                -- Arowe quest (Race V3)
+        Sea2Bosses = true,            -- Don Swan, Ice Admiral, Tide Keeper, etc.
+        Factory = true,               -- Factory Core raid
+        CursedCaptain = false,        -- Cursed Captain boss
 
-        -- Sea 3
-        RaceV4 = true,            -- Temple of Time + Mirage Island Blue Gear
-        IndraAndTushita = true,   -- rip_indra True Form + Tushita (Holy Torch / Longma)
-        CDKQuest = true,          -- Cursed Dual Katana full trial pipeline
-        HallowScythe = true,      -- Soul Reaper summon & fight
-        PirateRaid = true,        -- Castle on the Sea Pirate Raid
-        CakePrince = true,        -- Cake Prince / Dough King + Sweet Chalice
-        EliteHunter = true,       -- Elite Pirates (Diablo / Deandre / Urban)
-        YamaQuest = true,         -- Pulls Yama at 30 Elite kills
+        -- Sea 3 Quests & Bosses
+        ElectroQuest = true,          -- Electric Claw mansion dash quest
+        RaceV4 = true,                -- Temple of Time / Race V4 progression
+        IndraAndTushita = true,       -- Summon rip_indra True Form, Tushita torches & Longma
+        YamaQuest = true,             -- Pull Yama after 30 Elite Hunter kills
+        CDKQuest = true,              -- Cursed Dual Katana (Yama & Tushita trials)
+        HallowScythe = true,          -- Soul Reaper (Hallow Essence)
+        CakePrince = true,            -- Cake Prince / Dough King
+        TyrantOfTheSkies = true,      -- Tiki Outpost Eyes, TikiUrn & Tyrant of the Skies (unlocks Submarine)
+        EliteHunter = true,           -- Elite Hunter quest (Diablo / Deandre / Urban)
+        PirateRaid = true,            -- Castle on the Sea Pirate Raid
+
+        -- Events & World
+        XmasChimney = false,           -- Auto Christmas Chimney Deliveries (every 30 min via Santa's Sleigh)
+        XmasAutoRestockSanta = false, -- Trade 10 Christmas Stockings with Santa to restock deliveries
+        GiftBoxFarm = false,          -- Break nearby Christmas Gift Boxes (replaced by XmasChimney)
+        GiftBoxRadius = 350,          -- Max distance to detour for Gift Boxes when GiftBoxFarm is true
+        CollectFruit = true,          -- Collect spawned world Devil Fruits
     },
 }
+
 
 -- paste script loader below this line
