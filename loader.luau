@@ -20,7 +20,7 @@ local GameId = game.GameId
 
 local GameList = {
     [994732206] = "Blox%20Fruits/loader.luau",
-    [10526853622] = "Deep%20Fishing/loader.luau"
+    [10526853622] = "Deep%20Fishing/loader.luau",
     [210851291] = "Build%20A%20Boat%20For%20Treasure/loader.luau"
 }
 
