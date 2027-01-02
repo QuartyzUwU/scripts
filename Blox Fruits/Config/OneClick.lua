@@ -3,6 +3,7 @@ getgenv().QuartyzScript = {
     -- General
     Team = "Pirates",      -- "Pirates" | "Marines"
     FragmentsLock = 50000, -- Target Fragments to farm via Raids after reaching Max Level (0 to disable)
+    AutoUseSkillWhileFarm = true,  -- Use Fighting Style (Melee) skills while farming
 
     -- Dashboard UI
     UI = {
@@ -33,7 +34,6 @@ getgenv().QuartyzScript = {
     Tasks = {
         -- Progression & Leveling
         AutoLevel = true,             -- Auto quest & level farming (Sea 1-3)
-        AutoMeleeSkills = true,       -- Use Fighting Style (Melee) skills while farming
         MaxLevelFarm = true,          -- Anti-contested island rotation at Max Level
         FightingStyles = true,        -- Auto unlock & grind Fighting Styles (V1 -> V2 -> Godhuman)
         AutoMasteryFruit = true,      -- Auto farm Blox Fruit mastery
